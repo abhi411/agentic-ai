@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunrise Hostel concierge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EDF1F5;--panel:#F8FAFC;--ink:#1F2B3D;--muted:#5B6B80;--line:#D3DBE5;--sun:#F0A12E;--sun-tint:#FDF1DA;--sun-deep:#9A5B00;--sea:#2A7A83;--stop:#B3402F;--r:14px}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:15px/1.5 "Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);display:grid;grid-template-rows:auto minmax(0,1fr)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:12px 20px;background:var(--ink);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:600 21px "Fraunces",Georgia,serif}
+.brand small{font:400 13px "Public Sans",system-ui,sans-serif;opacity:.7}
+header label{display:flex;align-items:center;gap:8px;font-size:13px}
+header select{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid #4A5A70;background:#2A384D;color:#fff}
+.tag{position:relative;background:var(--sun);color:var(--ink);font-weight:600;padding:3px 12px 3px 24px;border-radius:4px 14px 14px 4px}
+.tag::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--ink)}
+#tbtn{display:none}
+button{font:600 14px "Public Sans",system-ui,sans-serif;cursor:pointer;border-radius:6px;padding:8px 14px}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{display:grid;grid-template-columns:minmax(0,1fr) 370px;min-height:0}
+.chat{display:flex;flex-direction:column;min-height:0}
+#log{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:62ch;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.guest{align-self:flex-end;background:var(--sea);color:#fff;border-radius:var(--r) var(--r) 2px var(--r)}
+.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:2px var(--r) var(--r) var(--r)}
+.stop{align-self:flex-start;background:#fff;border:1.5px solid var(--stop);border-left-width:6px;border-radius:4px}
+.ticket{align-self:flex-start;width:min(440px,100%);border:1.5px solid var(--ink);border-radius:6px;background:var(--sun-tint);}
+.ticket h3{margin:0;padding:8px 14px;background:var(--ink);color:var(--sun);font:600 16px "Fraunces",Georgia,serif}
+.ticket p{margin:0;padding:12px 14px;border-bottom:2px dashed var(--ink)}
+.ticket .act{display:flex;gap:10px;padding:10px 14px}
+.ticket.done h3{color:#fff}
+.ok{background:var(--ink);color:#fff;border:1.5px solid var(--ink)}
+.no{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 10px}
+.chips button{font-weight:500;font-size:13px;padding:5px 10px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+#status{padding:0 20px;min-height:20px;font-size:13px;color:var(--muted)}
+form{display:flex;gap:8px;padding:12px 20px;border-top:1px solid var(--line);background:var(--panel)}
+form input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+form button{background:var(--sun);border:1.5px solid var(--ink);color:var(--ink)}
+aside{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:16px}
+aside h2{margin:0;font:600 17px "Fraunces",Georgia,serif}
+aside>p{margin:2px 0 10px;font-size:13px;color:var(--muted)}
+#trace{font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.ln{padding:2px 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted)}
+.u{color:var(--ink);font-weight:700;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.t{color:var(--sea)}.a{color:var(--sun-deep);font-weight:600}.l{color:var(--stop);font-weight:600}
+@media(max-width:820px){
+  main{grid-template-columns:1fr}
+  #tbtn{display:inline-block;background:transparent;color:#fff;border:1px solid #4A5A70}
+  aside{display:none;position:fixed;left:0;right:0;bottom:0;height:55%;border-top:2px solid var(--ink);z-index:5}
+  aside.open{display:block}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Sunrise Hostel <small>Guest concierge</small></div>
+  <label>Signed in as <select id="who" aria-label="Signed in as"></select></label>
+  <span class="tag" id="room"></span>
+  <button id="tbtn" type="button">Behind the scenes</button>
+</header>
+<main>
+  <section class="chat">
+    <div id="log" aria-live="polite"></div>
+    <div id="status" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form id="f"><input id="q" autocomplete="off" placeholder="Ask about your stay or order food" aria-label="Message"><button id="send">Send</button></form>
+  </section>
+  <aside id="side"><h2>Behind the scenes</h2><p>The steps the agents took for each request.</p><div id="trace"></div></aside>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), log = $("#log"), tr = $("#trace");
+const PROMPTS = ["When is my checkout, and which room am I in?", "Check me out tomorrow at 7 am.", "Order a veg sandwich and a coffee to my room.",
+  "Is the kitchen open now?", "and what's on the menu?", "I check out at 7 am tomorrow, can I get breakfast ready?", "Show me the booking for room 204.", "What's the weather today?"];
+let sid = null, locked = false;
+
+async function api(path, body) {
+  const r = await fetch(path, { method: body ? "POST" : "GET", headers: { "Content-Type": "application/json" }, body: body && JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || "Request failed (" + r.status + ")");
+  return j;
+}
+function rich(el, t) { t.split(/\*\*(.+?)\*\*/g).forEach((p, i) => { if (i % 2) { const b = document.createElement("strong"); b.textContent = p; el.append(b); } else el.append(p); }); }
+function add(cls, t) { const d = document.createElement("div"); d.className = "m " + cls; rich(d, t); log.append(d); log.scrollTop = log.scrollHeight; }
+function lock(s) {   // 0 free, 1 working, 2 waiting for the guest's decision
+  locked = s > 0; $("#q").disabled = locked; $("#send").disabled = locked;
+  document.querySelectorAll(".chips button").forEach((b) => (b.disabled = locked));
+  $("#status").textContent = ["", "Checking with the front desk…", "Waiting for your decision above."][s];
+  if (!locked) $("#q").focus();
+}
+function trace(lines) {
+  lines.forEach((l) => {
+    const d = document.createElement("div");
+    d.className = "ln " + (l.startsWith("USER") ? "u" : /APPROVAL/.test(l) ? "a" : /LIMIT|BLOCKED|ERROR/.test(l) ? "l" : / -> /.test(l) ? "t" : "");
+    d.textContent = l; tr.append(d);
+  });
+  tr.parentElement.scrollTop = tr.parentElement.scrollHeight;
+}
+function ticket(desc) {
+  const t = document.createElement("div"); t.className = "ticket";
+  t.innerHTML = '<h3>Approval needed</h3><p></p><div class="act"><button class="ok" type="button">Approve</button><button class="no" type="button">Reject</button></div>';
+  t.querySelector("p").textContent = desc;
+  t.querySelector(".ok").onclick = () => decide(t, "approve");
+  t.querySelector(".no").onclick = () => decide(t, "reject");
+  log.append(t); log.scrollTop = log.scrollHeight; t.querySelector(".ok").focus();
+}
+function show(res) {
+  trace(res.trace); const t = res.turn;
+  if (t.type === "approval") { ticket(t.description); return 2; }
+  add(t.type === "reply" ? "bot" : "stop", t.text); return 0;
+}
+async function go(text) {
+  add("guest", text); lock(1); let s = 0;
+  try { s = show(await api("/api/chat", { sessionId: sid, message: text })); } catch (e) { add("stop", e.message); }
+  lock(s);
+}
+async function decide(t, d) {
+  t.querySelector(".act").remove(); t.classList.add("done");
+  t.querySelector("h3").textContent = d === "approve" ? "Approved" : "Rejected";
+  lock(1); let s = 0;
+  try { s = show(await api("/api/decision", { sessionId: sid, decision: d })); } catch (e) { add("stop", e.message); }
+  lock(s);
+}
+async function login(id) {
+  lock(1); log.replaceChildren(); tr.replaceChildren();
+  try {
+    const r = await api("/api/login", { guestId: id }); sid = r.sessionId;
+    $("#room").textContent = "Room " + r.guest.room;
+    add("bot", "Hi " + r.guest.name.split(" ")[0] + ". Ask about your stay or order from the kitchen.");
+  } catch (e) { add("stop", e.message); }
+  lock(0);
+}
+$("#f").onsubmit = (e) => { e.preventDefault(); const t = $("#q").value.trim(); if (!t || locked) return; $("#q").value = ""; go(t); };
+$("#tbtn").onclick = () => $("#side").classList.toggle("open");
+$("#who").onchange = (e) => login(e.target.value);
+PROMPTS.forEach((p) => { const b = document.createElement("button"); b.type = "button"; b.textContent = p; b.onclick = () => !locked && go(p); $("#chips").append(b); });
+api("/api/guests").then((gs) => {
+  $("#who").innerHTML = gs.map((g) => `<option value="${g.id}">${g.name} (room ${g.room})</option>`).join("");
+  $("#who").value = "G-001"; login("G-001");
+}).catch((e) => add("stop", "Could not reach the server: " + e.message));
+</script>
+</body>
+</html>

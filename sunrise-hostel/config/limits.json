@@ -1,0 +1,10 @@
+{
+  "default_max_model_calls": 5,
+  "default_max_tool_calls": 3,
+  "max_model_calls": { "orchestrator": 6, "booking": 5, "kitchen": 5 },
+  "max_tool_calls": {
+    "booking_specialist": 2, "kitchen_specialist": 2,
+    "get_booking": 3, "request_checkin_or_checkout": 2,
+    "get_menu_and_status": 3, "place_order": 2
+  }
+}

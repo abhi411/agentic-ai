@@ -13,14 +13,20 @@ interface MenuItem { id: string; name: string; price: number; allergens: string[
 interface Meal { meal: string; opens: string; closes: string }
 
 const readJson = <T>(f: string): T => JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), "utf8"));
-const guests = readJson<Guest[]>("guests.json");      // in-memory copy; seed files are never modified
-const menu = readJson<MenuItem[]>("menu.json");
-const meals = readJson<{ meals: Meal[] }>("kitchen_hours.json").meals;
+let guests: Guest[] = [];   // in-memory copies; the seed files are never modified
+let menu: MenuItem[] = [];
+let meals: Meal[] = [];
+let orderSeq = 0;
+/** Reload all state from the seed files (used by tests). */
+export function resetState() {
+  guests = readJson<Guest[]>("guests.json"); menu = readJson<MenuItem[]>("menu.json");
+  meals = readJson<{ meals: Meal[] }>("kitchen_hours.json").meals; orderSeq = 0;
+}
+resetState();
 
 export interface Ctx { guest_id: string; room: string; requested_room?: string }
 type Fail = { ok: false; error_code: string; message: string };
 const fail = (error_code: string, message: string): Fail => ({ ok: false, error_code, message });
-let orderSeq = 0;
 
 // ---- time helpers: all times are hostel-local strings "YYYY-MM-DDTHH:mm" ----
 const LOCAL = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;

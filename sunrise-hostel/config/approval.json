@@ -1,0 +1,1 @@
+{ "require_approval": ["request_checkin_or_checkout", "place_order"] }

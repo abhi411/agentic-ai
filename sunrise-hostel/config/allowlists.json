@@ -1,0 +1,4 @@
+{
+  "booking": ["get_booking", "request_checkin_or_checkout"],
+  "kitchen": ["get_menu_and_status", "place_order"]
+}
