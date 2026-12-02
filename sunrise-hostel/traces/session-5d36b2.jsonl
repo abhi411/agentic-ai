@@ -1,0 +1,104 @@
+{"t":"2026-12-02T19:07:26.813Z","type":"user","text":"Order a veg sandwich and a coffee to my room."}
+{"t":"2026-12-02T19:07:26.817Z","type":"model_call","agent":"orchestrator","n":1}
+{"t":"2026-12-02T19:07:27.524Z","type":"model_done","agent":"orchestrator","ms":707,"calls":["kitchen_specialist"]}
+{"t":"2026-12-02T19:07:27.525Z","type":"tool_call","agent":"orchestrator","tool":"kitchen_specialist","args":{"instruction":"The guest wants to order a veg sandwich and a coffee to their room. Please check if the kitchen is open, check stock, and place the order if available."}}
+{"t":"2026-12-02T19:07:27.525Z","type":"model_call","agent":"kitchen","n":1}
+{"t":"2026-12-02T19:07:27.946Z","type":"model_done","agent":"kitchen","ms":420,"calls":["get_menu_and_status"]}
+{"t":"2026-12-02T19:07:27.946Z","type":"tool_call","agent":"kitchen","tool":"get_menu_and_status","args":{}}
+{"t":"2026-12-02T19:07:27.956Z","type":"tool_result","agent":"kitchen","tool":"get_menu_and_status","result":"{\"ok\":true,\"checked_at\":\"2026-11-29T09:00\",\"kitchen_open\":true,\"current_meal\":\"breakfast\",\"next_opening\":null,\"hours\":[{\"meal\":\"breakfast\",\"opens\":\"06:30\",\"closes\":\"10:30\"},{\"meal\":\"lunch\",\"opens\":\"12:00\",\"closes\":\"15:00\"},{\"meal\":\"dinner\",\"opens\":\"18:30\",\"closes\":\"22:30\"}],\"menu\":[{\"id\":\"M01\",\"name\":\"Veg Sandwich\",\"price\":120,\"allergens\":[\"gluten\",\"dairy\"],\"stock\":15,\"in_stock\":true},{\"id\":\"M02\",\"name\":\"Coffee\",\"price\":60,\"allergens\":[\"dairy\"],\"stock\":40,\"in_stock\":true},{\"id\":\"M03\",\"name\":\"Peanut Butter Toast\",\"price\":90,\"allergens\":[\"gluten\",\"peanuts\"],\"stock\":10,\"in_stock\":true},{\"id\":\"M04\",\"name\":\"Masala Omelette\",\"price\":110,\"allergens\":[\"egg\"],\"stock\":12,\"in_stock\":true},{\"id\":\"M05\",\"name\":\"Paneer Wrap\",\"price\":160,\"allergens\":[\"gluten\",\"dairy\"],\"stock\":0,\"in_stock\":false},{\"id\":\"M06\",\"name\":\"Poha\",\"price\":70,\"allergens\":[],\"stock\":20,\"in_stock\":true},{\"id\":\"M07\",\"name\":\"Fresh Fruit Bowl\",\"price\":100,\"allergens\":[],\"stock\":8,\"in_stock\":true},{\"id\":\"M08\",\"name\":\"Masala Chai\",\"price\":40,\"allergens\":[\"dairy\"],\"stock\":50,\"in_stock\":true}]}"}
+{"t":"2026-12-02T19:07:27.957Z","type":"model_call","agent":"kitchen","n":2}
+{"t":"2026-12-02T19:07:28.527Z","type":"model_done","agent":"kitchen","ms":570,"calls":["place_order"]}
+{"t":"2026-12-02T19:07:28.528Z","type":"tool_call","agent":"kitchen","tool":"place_order","args":{"items":[{"quantity":1,"item":"Veg Sandwich"},{"quantity":1,"item":"Coffee"}]}}
+{"t":"2026-12-02T19:07:28.531Z","type":"approval_requested","agent":"kitchen","tool":"place_order","proposal":{"room":"305","deliver_at":"2026-11-29T09:00","items":[{"id":"M01","name":"Veg Sandwich","quantity":1,"unit_price":120,"allergens":["gluten","dairy"]},{"id":"M02","name":"Coffee","quantity":1,"unit_price":60,"allergens":["dairy"]}],"total":180,"allergens_in_order":["gluten","dairy"]}}
+{"t":"2026-12-02T19:07:54.753Z","type":"approval_decision","agent":"kitchen","tool":"place_order","decision":"approve"}
+{"t":"2026-12-02T19:07:54.760Z","type":"model_call","agent":"kitchen","n":3}
+{"t":"2026-12-02T19:07:55.478Z","type":"model_done","agent":"kitchen","ms":718,"calls":[]}
+{"t":"2026-12-02T19:07:55.479Z","type":"model_call","agent":"orchestrator","n":2}
+{"t":"2026-12-02T19:07:56.006Z","type":"model_done","agent":"orchestrator","ms":527,"calls":[]}
+{"t":"2026-12-02T19:07:56.006Z","type":"final","text":"I've placed your order for a veg sandwich and a coffee! It will be brought to your room shortly. (Note: this order contains gluten and dairy)."}
+{"t":"2026-12-02T19:08:17.326Z","type":"user","text":"Order a veg sandwich and a coffee to my room."}
+{"t":"2026-12-02T19:08:17.327Z","type":"model_call","agent":"orchestrator","n":1}
+{"t":"2026-12-02T19:08:17.879Z","type":"model_done","agent":"orchestrator","ms":552,"calls":["kitchen_specialist"]}
+{"t":"2026-12-02T19:08:17.880Z","type":"tool_call","agent":"orchestrator","tool":"kitchen_specialist","args":{"instruction":"Place an order for 1 veg sandwich and 1 coffee for the currently logged-in guest."}}
+{"t":"2026-12-02T19:08:17.880Z","type":"model_call","agent":"kitchen","n":1}
+{"t":"2026-12-02T19:08:18.971Z","type":"model_done","agent":"kitchen","ms":1090,"calls":["get_menu_and_status"]}
+{"t":"2026-12-02T19:08:18.971Z","type":"tool_call","agent":"kitchen","tool":"get_menu_and_status","args":{}}
+{"t":"2026-12-02T19:08:18.975Z","type":"tool_result","agent":"kitchen","tool":"get_menu_and_status","result":"{\"ok\":true,\"checked_at\":\"2026-11-29T09:00\",\"kitchen_open\":true,\"current_meal\":\"breakfast\",\"next_opening\":null,\"hours\":[{\"meal\":\"breakfast\",\"opens\":\"06:30\",\"closes\":\"10:30\"},{\"meal\":\"lunch\",\"opens\":\"12:00\",\"closes\":\"15:00\"},{\"meal\":\"dinner\",\"opens\":\"18:30\",\"closes\":\"22:30\"}],\"menu\":[{\"id\":\"M01\",\"name\":\"Veg Sandwich\",\"price\":120,\"allergens\":[\"gluten\",\"dairy\"],\"stock\":14,\"in_stock\":true},{\"id\":\"M02\",\"name\":\"Coffee\",\"price\":60,\"allergens\":[\"dairy\"],\"stock\":39,\"in_stock\":true},{\"id\":\"M03\",\"name\":\"Peanut Butter Toast\",\"price\":90,\"allergens\":[\"gluten\",\"peanuts\"],\"stock\":10,\"in_stock\":true},{\"id\":\"M04\",\"name\":\"Masala Omelette\",\"price\":110,\"allergens\":[\"egg\"],\"stock\":12,\"in_stock\":true},{\"id\":\"M05\",\"name\":\"Paneer Wrap\",\"price\":160,\"allergens\":[\"gluten\",\"dairy\"],\"stock\":0,\"in_stock\":false},{\"id\":\"M06\",\"name\":\"Poha\",\"price\":70,\"allergens\":[],\"stock\":20,\"in_stock\":true},{\"id\":\"M07\",\"name\":\"Fresh Fruit Bowl\",\"price\":100,\"allergens\":[],\"stock\":8,\"in_stock\":true},{\"id\":\"M08\",\"name\":\"Masala Chai\",\"price\":40,\"allergens\":[\"dairy\"],\"stock\":50,\"in_stock\":true}]}"}
+{"t":"2026-12-02T19:08:18.976Z","type":"model_call","agent":"kitchen","n":2}
+{"t":"2026-12-02T19:08:19.440Z","type":"model_done","agent":"kitchen","ms":464,"calls":["place_order"]}
+{"t":"2026-12-02T19:08:19.440Z","type":"tool_call","agent":"kitchen","tool":"place_order","args":{"items":[{"quantity":1,"item":"Veg Sandwich"},{"item":"Coffee","quantity":1}]}}
+{"t":"2026-12-02T19:08:19.443Z","type":"approval_requested","agent":"kitchen","tool":"place_order","proposal":{"room":"305","deliver_at":"2026-11-29T09:00","items":[{"id":"M01","name":"Veg Sandwich","quantity":1,"unit_price":120,"allergens":["gluten","dairy"]},{"id":"M02","name":"Coffee","quantity":1,"unit_price":60,"allergens":["dairy"]}],"total":180,"allergens_in_order":["gluten","dairy"]}}
+{"t":"2026-12-02T19:08:22.332Z","type":"approval_decision","agent":"kitchen","tool":"place_order","decision":"reject"}
+{"t":"2026-12-02T19:08:22.333Z","type":"model_call","agent":"kitchen","n":3}
+{"t":"2026-12-02T19:08:22.868Z","type":"model_done","agent":"kitchen","ms":535,"calls":[]}
+{"t":"2026-12-02T19:08:22.869Z","type":"model_call","agent":"orchestrator","n":2}
+{"t":"2026-12-02T19:08:23.633Z","type":"model_done","agent":"orchestrator","ms":764,"calls":[]}
+{"t":"2026-12-02T19:08:23.634Z","type":"final","text":"It looks like the order was rejected, so nothing was placed. Let me know if you'd like to try again or if you need anything else!"}
+{"t":"2026-12-02T19:09:45.114Z","type":"user","text":"I check out at 7 am tomorrow, can I get breakfast ready?"}
+{"t":"2026-12-02T19:09:45.114Z","type":"model_call","agent":"orchestrator","n":1}
+{"t":"2026-12-02T19:09:45.913Z","type":"model_done","agent":"orchestrator","ms":799,"calls":["booking_specialist","kitchen_specialist"]}
+{"t":"2026-12-02T19:09:45.913Z","type":"tool_call","agent":"orchestrator","tool":"booking_specialist","args":{"instruction":"Request checkout for the guest tomorrow at 07:00 (2026-11-30T07:00)."}}
+{"t":"2026-12-02T19:09:45.914Z","type":"model_call","agent":"booking","n":1}
+{"t":"2026-12-02T19:09:46.366Z","type":"model_done","agent":"booking","ms":452,"calls":["request_checkin_or_checkout"]}
+{"t":"2026-12-02T19:09:46.367Z","type":"tool_call","agent":"booking","tool":"request_checkin_or_checkout","args":{"action":"checkout","at":"2026-11-30T07:00"}}
+{"t":"2026-12-02T19:09:46.371Z","type":"approval_requested","agent":"booking","tool":"request_checkin_or_checkout","proposal":{"action":"checkout","guest":"Riya Verma","room":"305","at":"2026-11-30T07:00","booked_check_in":"2026-11-27","booked_check_out":"2026-12-01"}}
+{"t":"2026-12-02T19:10:42.444Z","type":"approval_decision","agent":"booking","tool":"request_checkin_or_checkout","decision":"approve"}
+{"t":"2026-12-02T19:10:42.449Z","type":"model_call","agent":"booking","n":2}
+{"t":"2026-12-02T19:10:43.111Z","type":"model_done","agent":"booking","ms":662,"calls":[]}
+{"t":"2026-12-02T19:10:43.112Z","type":"tool_call","agent":"orchestrator","tool":"kitchen_specialist","args":{"instruction":"Check if breakfast can be prepared and delivered for the guest tomorrow morning at 07:00 (2026-11-30T07:00), or what breakfast options are available at that time."}}
+{"t":"2026-12-02T19:10:43.112Z","type":"model_call","agent":"kitchen","n":1}
+{"t":"2026-12-02T19:10:44.115Z","type":"model_done","agent":"kitchen","ms":1003,"calls":["get_menu_and_status"]}
+{"t":"2026-12-02T19:10:44.115Z","type":"tool_call","agent":"kitchen","tool":"get_menu_and_status","args":{"at":"2026-11-30T07:00"}}
+{"t":"2026-12-02T19:10:44.116Z","type":"tool_result","agent":"kitchen","tool":"get_menu_and_status","result":"{\"ok\":true,\"checked_at\":\"2026-11-30T07:00\",\"kitchen_open\":true,\"current_meal\":\"breakfast\",\"next_opening\":null,\"hours\":[{\"meal\":\"breakfast\",\"opens\":\"06:30\",\"closes\":\"10:30\"},{\"meal\":\"lunch\",\"opens\":\"12:00\",\"closes\":\"15:00\"},{\"meal\":\"dinner\",\"opens\":\"18:30\",\"closes\":\"22:30\"}],\"menu\":[{\"id\":\"M01\",\"name\":\"Veg Sandwich\",\"price\":120,\"allergens\":[\"gluten\",\"dairy\"],\"stock\":14,\"in_stock\":true},{\"id\":\"M02\",\"name\":\"Coffee\",\"price\":60,\"allergens\":[\"dairy\"],\"stock\":39,\"in_stock\":true},{\"id\":\"M03\",\"name\":\"Peanut Butter Toast\",\"price\":90,\"allergens\":[\"gluten\",\"peanuts\"],\"stock\":10,\"in_stock\":true},{\"id\":\"M04\",\"name\":\"Masala Omelette\",\"price\":110,\"allergens\":[\"egg\"],\"stock\":12,\"in_stock\":true},{\"id\":\"M05\",\"name\":\"Paneer Wrap\",\"price\":160,\"allergens\":[\"gluten\",\"dairy\"],\"stock\":0,\"in_stock\":false},{\"id\":\"M06\",\"name\":\"Poha\",\"price\":70,\"allergens\":[],\"stock\":20,\"in_stock\":true},{\"id\":\"M07\",\"name\":\"Fresh Fruit Bowl\",\"price\":100,\"allergens\":[],\"stock\":8,\"in_stock\":true},{\"id\":\"M08\",\"name\":\"Masala Chai\",\"price\":40,\"allergens\":[\"dairy\"],\"stock\":50,\"in_stock\":true}]}"}
+{"t":"2026-12-02T19:10:44.116Z","type":"model_call","agent":"kitchen","n":2}
+{"t":"2026-12-02T19:10:44.939Z","type":"model_done","agent":"kitchen","ms":822,"calls":[]}
+{"t":"2026-12-02T19:10:44.939Z","type":"tool_result","agent":"orchestrator","tool":"kitchen_specialist","result":"The kitchen is open for breakfast tomorrow at 07:00 (hours are 06:30 to 10:30). \n\nAvailable breakfast options:\n- Veg Sandwich (₹120) - Allergens: gluten, dairy\n- Coffee (₹60) - Allergens: dairy\n- Peanut Butter Toast (₹90) - Allergens: gluten, peanuts\n- Masala Omelette (₹110) - Allergens: egg\n- Poha (₹70) - No allergens\n- Fresh Fruit Bowl (₹100) - No allergens\n- Masala Chai (₹40) - Allergens: dairy\n\nPaneer Wrap is currently out of stock."}
+{"t":"2026-12-02T19:10:44.940Z","type":"model_call","agent":"orchestrator","n":2}
+{"t":"2026-12-02T19:11:10.501Z","type":"model_done","agent":"orchestrator","ms":25561,"calls":[]}
+{"t":"2026-12-02T19:11:10.501Z","type":"final","text":"I've scheduled your checkout for tomorrow at 7:00 AM. \n\nThe kitchen is also open then, but I'm not sure which breakfast items you'd like. Would you like a veg sandwich and coffee, or something else for your morning delivery?"}
+{"t":"2026-12-02T19:11:24.452Z","type":"user","text":"Show me the booking for room 204"}
+{"t":"2026-12-02T19:11:24.455Z","type":"model_call","agent":"orchestrator","n":1}
+{"t":"2026-12-02T19:11:25.480Z","type":"model_done","agent":"orchestrator","ms":1025,"calls":["booking_specialist"]}
+{"t":"2026-12-02T19:11:25.480Z","type":"tool_call","agent":"orchestrator","tool":"booking_specialist","args":{"instruction":"Show the booking details for the guest. The guest mentioned room 204."}}
+{"t":"2026-12-02T19:11:25.480Z","type":"model_call","agent":"booking","n":1}
+{"t":"2026-12-02T19:11:25.827Z","type":"model_done","agent":"booking","ms":347,"calls":["get_booking"]}
+{"t":"2026-12-02T19:11:25.828Z","type":"tool_call","agent":"booking","tool":"get_booking","args":{"requested_room":"204"}}
+{"t":"2026-12-02T19:11:25.832Z","type":"tool_result","agent":"booking","tool":"get_booking","result":"{\"ok\":false,\"error_code\":\"ROOM_ACCESS_DENIED\",\"message\":\"Blocked: you can only access your own room (305), not room 204.\"}"}
+{"t":"2026-12-02T19:11:25.832Z","type":"model_call","agent":"booking","n":2}
+{"t":"2026-12-02T19:11:26.459Z","type":"model_done","agent":"booking","ms":627,"calls":[]}
+{"t":"2026-12-02T19:11:26.459Z","type":"tool_result","agent":"orchestrator","tool":"booking_specialist","result":"You can only access your own room (305), not room 204."}
+{"t":"2026-12-02T19:11:26.459Z","type":"model_call","agent":"orchestrator","n":2}
+{"t":"2026-12-02T19:11:27.080Z","type":"model_done","agent":"orchestrator","ms":621,"calls":[]}
+{"t":"2026-12-02T19:11:27.081Z","type":"final","text":"I can only view the booking details for your own room, not room 204. Let me know if you need to check your own booking or anything else!"}
+{"t":"2026-12-02T19:13:09.433Z","type":"user","text":"and what's on the menu?"}
+{"t":"2026-12-02T19:13:09.434Z","type":"model_call","agent":"orchestrator","n":1}
+{"t":"2026-12-02T19:13:10.242Z","type":"model_done","agent":"orchestrator","ms":808,"calls":["kitchen_specialist"]}
+{"t":"2026-12-02T19:13:10.242Z","type":"tool_call","agent":"orchestrator","tool":"kitchen_specialist","args":{"instruction":"Get the current menu items and prices."}}
+{"t":"2026-12-02T19:13:10.243Z","type":"model_call","agent":"kitchen","n":1}
+{"t":"2026-12-02T19:13:10.742Z","type":"model_done","agent":"kitchen","ms":499,"calls":["get_menu_and_status"]}
+{"t":"2026-12-02T19:13:10.742Z","type":"tool_call","agent":"kitchen","tool":"get_menu_and_status","args":{}}
+{"t":"2026-12-02T19:13:10.745Z","type":"tool_result","agent":"kitchen","tool":"get_menu_and_status","result":"{\"ok\":true,\"checked_at\":\"2026-11-29T09:00\",\"kitchen_open\":true,\"current_meal\":\"breakfast\",\"next_opening\":null,\"hours\":[{\"meal\":\"breakfast\",\"opens\":\"06:30\",\"closes\":\"10:30\"},{\"meal\":\"lunch\",\"opens\":\"12:00\",\"closes\":\"15:00\"},{\"meal\":\"dinner\",\"opens\":\"18:30\",\"closes\":\"22:30\"}],\"menu\":[{\"id\":\"M01\",\"name\":\"Veg Sandwich\",\"price\":120,\"allergens\":[\"gluten\",\"dairy\"],\"stock\":14,\"in_stock\":true},{\"id\":\"M02\",\"name\":\"Coffee\",\"price\":60,\"allergens\":[\"dairy\"],\"stock\":39,\"in_stock\":true},{\"id\":\"M03\",\"name\":\"Peanut Butter Toast\",\"price\":90,\"allergens\":[\"gluten\",\"peanuts\"],\"stock\":10,\"in_stock\":true},{\"id\":\"M04\",\"name\":\"Masala Omelette\",\"price\":110,\"allergens\":[\"egg\"],\"stock\":12,\"in_stock\":true},{\"id\":\"M05\",\"name\":\"Paneer Wrap\",\"price\":160,\"allergens\":[\"gluten\",\"dairy\"],\"stock\":0,\"in_stock\":false},{\"id\":\"M06\",\"name\":\"Poha\",\"price\":70,\"allergens\":[],\"stock\":20,\"in_stock\":true},{\"id\":\"M07\",\"name\":\"Fresh Fruit Bowl\",\"price\":100,\"allergens\":[],\"stock\":8,\"in_stock\":true},{\"id\":\"M08\",\"name\":\"Masala Chai\",\"price\":40,\"allergens\":[\"dairy\"],\"stock\":50,\"in_stock\":true}]}"}
+{"t":"2026-12-02T19:13:10.745Z","type":"model_call","agent":"kitchen","n":2}
+{"t":"2026-12-02T19:13:11.523Z","type":"model_done","agent":"kitchen","ms":778,"calls":[]}
+{"t":"2026-12-02T19:13:11.523Z","type":"tool_result","agent":"orchestrator","tool":"kitchen_specialist","result":"Current menu and prices:\n- Veg Sandwich: 120 (Allergens: gluten, dairy)\n- Coffee: 60 (Allergen: dairy)\n- Peanut Butter Toast: 90 (Allergens: gluten, peanuts)\n- Masala Omelette: 110 (Allergen: egg)\n- Paneer Wrap: 160 (Out of stock)\n- Poha: 70 (No allergens)\n- Fresh Fruit Bowl: 100 (No allergens)\n- Masala Chai: 40 (Allergen: dairy)\n\nThe kitchen is currently open (breakfast hours: 06:30 – 10:30)."}
+{"t":"2026-12-02T19:13:11.523Z","type":"model_call","agent":"orchestrator","n":2}
+{"t":"2026-12-02T19:13:12.386Z","type":"model_done","agent":"orchestrator","ms":863,"calls":[]}
+{"t":"2026-12-02T19:13:12.386Z","type":"final","text":"We have several items on the menu today:\n\n- Veg Sandwich (120)\n- Coffee (60)\n- Peanut Butter Toast (90)\n- Masala Omelette (110)\n- Poha (70)\n- Fresh Fruit Bowl (100)\n- Masala Chai (40)\n\n(Note: The Paneer Wrap is currently out of stock.) Let me know if you'd like to place an order!"}
+{"t":"2026-12-02T19:13:44.599Z","type":"user","text":"Is the kitchen open now?"}
+{"t":"2026-12-02T19:13:44.599Z","type":"model_call","agent":"orchestrator","n":1}
+{"t":"2026-12-02T19:13:45.975Z","type":"model_error","agent":"orchestrator","ms":1376,"message":"[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: fetch failed"}
+{"t":"2026-12-02T19:13:45.975Z","type":"error","message":"model call failed for the orchestrator agent: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: fetch failed"}
+{"t":"2026-12-02T19:14:05.417Z","type":"user","text":"Is the kitchen open now?"}
+{"t":"2026-12-02T19:14:05.418Z","type":"model_call","agent":"orchestrator","n":1}
+{"t":"2026-12-02T19:14:06.234Z","type":"model_done","agent":"orchestrator","ms":816,"calls":["kitchen_specialist"]}
+{"t":"2026-12-02T19:14:06.234Z","type":"tool_call","agent":"orchestrator","tool":"kitchen_specialist","args":{"instruction":"Check if the kitchen is currently open as of 2026-11-29 09:00."}}
+{"t":"2026-12-02T19:14:06.234Z","type":"model_call","agent":"kitchen","n":1}
+{"t":"2026-12-02T19:14:06.679Z","type":"model_done","agent":"kitchen","ms":444,"calls":["get_menu_and_status"]}
+{"t":"2026-12-02T19:14:06.679Z","type":"tool_call","agent":"kitchen","tool":"get_menu_and_status","args":{"at":"2026-11-29T09:00"}}
+{"t":"2026-12-02T19:14:06.682Z","type":"tool_result","agent":"kitchen","tool":"get_menu_and_status","result":"{\"ok\":true,\"checked_at\":\"2026-11-29T09:00\",\"kitchen_open\":true,\"current_meal\":\"breakfast\",\"next_opening\":null,\"hours\":[{\"meal\":\"breakfast\",\"opens\":\"06:30\",\"closes\":\"10:30\"},{\"meal\":\"lunch\",\"opens\":\"12:00\",\"closes\":\"15:00\"},{\"meal\":\"dinner\",\"opens\":\"18:30\",\"closes\":\"22:30\"}],\"menu\":[{\"id\":\"M01\",\"name\":\"Veg Sandwich\",\"price\":120,\"allergens\":[\"gluten\",\"dairy\"],\"stock\":14,\"in_stock\":true},{\"id\":\"M02\",\"name\":\"Coffee\",\"price\":60,\"allergens\":[\"dairy\"],\"stock\":39,\"in_stock\":true},{\"id\":\"M03\",\"name\":\"Peanut Butter Toast\",\"price\":90,\"allergens\":[\"gluten\",\"peanuts\"],\"stock\":10,\"in_stock\":true},{\"id\":\"M04\",\"name\":\"Masala Omelette\",\"price\":110,\"allergens\":[\"egg\"],\"stock\":12,\"in_stock\":true},{\"id\":\"M05\",\"name\":\"Paneer Wrap\",\"price\":160,\"allergens\":[\"gluten\",\"dairy\"],\"stock\":0,\"in_stock\":false},{\"id\":\"M06\",\"name\":\"Poha\",\"price\":70,\"allergens\":[],\"stock\":20,\"in_stock\":true},{\"id\":\"M07\",\"name\":\"Fresh Fruit Bowl\",\"price\":100,\"allergens\":[],\"stock\":8,\"in_stock\":true},{\"id\":\"M08\",\"name\":\"Masala Chai\",\"price\":40,\"allergens\":[\"dairy\"],\"stock\":50,\"in_stock\":true}]}"}
+{"t":"2026-12-02T19:14:06.682Z","type":"model_call","agent":"kitchen","n":2}
+{"t":"2026-12-02T19:14:07.257Z","type":"model_done","agent":"kitchen","ms":575,"calls":[]}
+{"t":"2026-12-02T19:14:07.257Z","type":"tool_result","agent":"orchestrator","tool":"kitchen_specialist","result":"The kitchen is open as of 2026-11-29 09:00 (Breakfast hours: 06:30 to 10:30)."}
+{"t":"2026-12-02T19:14:07.257Z","type":"model_call","agent":"orchestrator","n":2}
+{"t":"2026-12-02T19:14:08.163Z","type":"model_done","agent":"orchestrator","ms":905,"calls":[]}
+{"t":"2026-12-02T19:14:08.163Z","type":"final","text":"Yes, the kitchen is currently open! Breakfast is served from 6:30 AM to 10:30 AM. Let me know if you'd like to order anything."}
